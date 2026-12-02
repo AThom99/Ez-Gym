@@ -141,6 +141,8 @@ const COND=['pu','pk','tap','scr','sw','fl','ll','mc','jj','hk','bur','sj','sk',
 const STY={
  cf:{name:'CrossFit-style',sub:'AMRAP or EMOM',w:40,r:20},
  circ:{name:'Circuit training',sub:'Time or reps based',w:40,r:20},
+ yoga:{name:'Yoga flow',sub:'Slow and mobile',w:45,r:5},
+ sculpt:{name:'Sculpt',sub:'Low-impact toning',w:40,r:15},
  str:{name:'Strength',sub:'Heavier, longer rests',w:45,r:75},
  met:{name:'Metcon',sub:'Fast, continuous work',w:50,r:10},
  hiit:{name:'HIIT',sub:'Short, hard intervals',w:30,r:15}
@@ -161,17 +163,59 @@ const RQ=[['sleep','Sleep last night','Poor','Great'],['energy','Energy right no
 const RL=['Rest','Very, very easy','Easy','Moderate','Somewhat hard','Hard','','Very hard','','','Maximal'];
 const EQ={dfp:'d',dsp:'d',bp:'bn',ohp:'b',dr:'d',sar:'d',rf:'d',bor:'b',lat:'c',lr:'d',fr:'d',fp:'c',gs:'k',bsq:'b',lp:'l',rdl:'d',kdl:'k',sw:'k',brd:'b',ht:'b',th:'d',kcp:'k',row:'r'};
 LIB.push(['pup','Pull-ups','pull','S','Full hang to chin over the bar. Use a band or jump if needed.',2,'u'],['hkr','Hanging knee raises','core','S','Hang from the bar. Lift your knees to your chest.',2,'u'],['bpa','Band pull-aparts','pull','S','Arms straight. Pull the band apart to your chest.',1,'x'],['brw','Band row','pull','S','Anchor the band. Pull your elbows back.',1,'x'],['bcp','Band chest press','push','S','Anchor behind you. Press forward.',1,'x'],['blr','Band lateral raise','shoulder','S','Stand on the band. Lift to shoulder height.',1,'x'],['bsq2','Banded squat','squat','S','Band above your knees. Push your knees out.',1,'x'],['bgb','Banded glute bridge','hinge','F','Band above your knees. Drive up and press out.',1,'x'],['bgm','Banded good morning','hinge','S','Stand on the band. Hinge back, flat spine.',1,'x'],['blw','Banded lateral walk','lunge','S','Band above your knees. Take small steps sideways.',1,'x'],['bpp','Band Pallof press','core','S','Anchor to the side. Press out and resist rotation.',1,'x']);
+LIB.push(
+['mtn','Mountain pose','yoga','A','Stand tall. Breathe in and reach your arms overhead.',1,''],
+['cc','Cat\u2013cow','yoga','A','Flow between rounding and arching your spine.',1,''],
+['fold','Forward fold','yoga','B','Hinge at the hips. Let your head hang.',1,''],
+['cob','Cobra pose','yoga','B','Lift your chest, shoulders back, elbows soft.',1,''],
+['dog','Downward dog','yoga','B','Press the floor away. Lengthen your spine.',1,''],
+['lunge','Low lunge','yoga','B','Back knee down, hips sink forward. Switch sides halfway.',1,''],
+['w2','Warrior II','yoga','B','Wide stance, front knee over ankle. Switch sides halfway.',1,''],
+['w1','Warrior I','yoga','B','Back heel down, arms reaching up. Switch sides halfway.',1,''],
+['dolph','Dolphin pose','yoga','B','Forearms down, hips high, breathe steadily.',1,''],
+['plk','Plank hold','yoga','B','One long line. Breathe slowly.',1,''],
+['eag','Eagle arms','yoga','B','Wrap your arms, lift your elbows. Switch halfway.',1,''],
+['pup','Puppy pose','yoga','B','Hips high, let your chest melt toward the floor.',1,''],
+['chair','Chair pose','yoga','B','Sit back, arms overhead, weight in your heels.',1,''],
+['pig','Pigeon pose','yoga','B','Front shin across, fold forward. Switch halfway.',1,''],
+['brg','Bridge pose','yoga','B','Press through your heels and lift your hips.',1,''],
+['gdd','Goddess squat','yoga','B','Wide knees, sink low, hands at your heart.',1,''],
+['sun','Sun salutation flow','yoga','B','Fold, plank, cobra, dog, then step forward and rise.',1,''],
+['boat','Boat pose','yoga','B','Lean back and lift your shins. Chest open.',1,''],
+['cp','Child\u2019s pose','yoga','C','Sit back on your heels. Breathe slowly.',1,''],
+['twist','Reclined twist','yoga','C','Knees to one side, shoulders down. Switch halfway.',1,''],
+['sav','Savasana','yoga','C','Lie still. Let your breath slow down.',1,''],
+['scp','Squat pulses','scL','S','Sink low and pulse a few inches.',1,''],
+['gbm','Glute bridge march','scL','F','Hold the bridge and march slowly.',1,''],
+['sll','Side-lying leg lifts','scL','F','Lift the top leg slowly. Hips stacked.',1,''],
+['dk','Donkey kicks','scL','F','On all fours. Press your heel to the ceiling.',1,''],
+['cpl','Curtsy lunge pulses','scL','S','Step behind and across, then pulse gently.',1,''],
+['fh','Fire hydrants','scL','F','On all fours. Lift your knee out to the side.',1,''],
+['kp2','Slow knee push-ups','scU','F','Three seconds down, one second up.',1,''],
+['sdp','Tricep dips','scU','F','Hands on a sturdy chair. Small, slow reps.',1,''],
+['lr2','Light lateral raises','scU','S','Light dumbbells. Slow and controlled.',1,'d'],
+['bcu','Biceps curl to press','scU','S','Light dumbbells. Smooth and slow.',1,'d'],
+['rfl','Light reverse flies','scU','S','Light dumbbells. Squeeze the shoulder blades.',1,'d'],
+['pyr','Prone Y raises','scU','F','Lie face down. Lift your arms into a Y.',1,''],
+['bdg','Bird dog','scC','F','Opposite arm and leg. Keep your hips level.',1,''],
+['dbs','Slow dead bug','scC','F','Low back stays pressed to the floor.',1,''],
+['hun','Pilates hundred','scC','F','Lift your head and legs, pump your arms.',1,''],
+['ptk','Plank to knee tap','scC','F','From plank, tap one knee to the opposite elbow.',1,''],
+['bcr','Slow bicycle crunch','scC','F','Rotate from the ribs. Slow and controlled.',1,''],
+['spl','Side plank','scC','F','Stack your feet. Lift your hips. Switch halfway.',1,'']
+);
+LIB.filter(e=>e[2]=='yoga').forEach(e=>{HOLD[e[0]]=1});HOLD.spl=1;
 LIB.forEach(e=>{if(typeof e[6]=='number')e[6]=EQ[e[0]]||'';L[e[0]]=e});
 STR.push('pup');
 const EQL=[['w','Bodyweight'],['d','Dumbbells'],['k','Kettlebell'],['x','Resistance bands'],['g','Full gym'],['o','Other']];
-const ORD=['str','cf','circ','met','hiit'];
+const ORD=['str','cf','circ','met','hiit','sculpt','yoga'];
 function ok(e){const g=C.eq.includes('g');return [...e[6]].every(c=>C.eq.includes(c)||(g&&'bnclrudk'.includes(c)))}
 let S={focus:null,bf:null,styles:['cf'],blocks:[],tab:'home',rec:null,swap:null,run:null,timer:null,ready:{},pend:null,opt:false,dirty:false,loads:{},ov:{}};
-let H=[],C={mins:20,wc:true,eq:['w','d','k'],circ:{mode:'time',n:3,per:4,cardio:true},cf:{fmt:'amrap',pair:true},vol:{when:'after',bwm:'body',timed:'ask'},goal:null,name:'',bw:'',last:{},t:{cf:{w:40,r:45},str:{w:45,r:75},met:{w:50,r:10},hiit:{w:30,r:15},circ:{w:40,r:20}}};
+let H=[],C={mins:20,wc:true,eq:['w','d','k'],circ:{mode:'time',n:3,per:4,cardio:true},cf:{fmt:'amrap',pair:true},vol:{when:'after',bwm:'body',timed:'ask'},goal:null,name:'',bw:'',last:{},t:{cf:{w:40,r:45},str:{w:45,r:75},met:{w:50,r:10},hiit:{w:30,r:15},circ:{w:40,r:20},yoga:{w:45,r:5},sculpt:{w:40,r:15}}};
 try{H=JSON.parse(localStorage.getItem('wk3_hist')||'[]')}catch(e){H=[]}
 try{C=Object.assign(C,JSON.parse(localStorage.getItem('wk3_cfg')||'{}'))}catch(e){}
 C.eq=C.eq.filter(c=>'wdkxgo'.includes(c));
-C.t=Object.assign({circ:{w:40,r:20},cf:{w:40,r:45}},C.t);
+C.t=Object.assign({circ:{w:40,r:20},cf:{w:40,r:45},yoga:{w:45,r:5},sculpt:{w:40,r:15}},C.t);
 C.circ=Object.assign({mode:'time',n:3,per:4,cardio:true},C.circ);
 C.cf=Object.assign({fmt:'amrap',pair:true},C.cf);
 C.vol=Object.assign({when:'after',bwm:'body',timed:'ask'},C.vol);
@@ -183,7 +227,12 @@ const items=()=>S.blocks.flatMap(b=>b.items);
 const isRep=b=>(b.st=='circ'&&S.cm=='reps')||(b.st=='cf'&&b.part=='a');
 const isCfB=b=>b.st=='cf'&&b.part!='a';
 const mmss=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
-function rs(){const v=RQ.map(q=>S.ready[q[0]]);return v.every(x=>x)?v.reduce((a,b)=>a+b,0)/4:null}
+function rs(){
+ const r=S.ready;if(!RQ.every(q=>r[q[0]]))return null;
+ let s=.3*r.sleep+.3*r.mood+.25*r.energy+.15*r.sore;
+ if(r.sleep<=2&&r.mood<=2)s-=.4;
+ return Math.max(1,s);
+}
 function rdj(){
  const raw=rs();let s=raw;
  if(S.adj){const b=s===null?3:s;s=Math.min(5,Math.max(1,b+(S.adj=='light'?-0.9:0.7)))}
@@ -197,7 +246,7 @@ function rdj(){
  return {s:raw,e:s,dw,dr,lv,tag};
 }
 function bp(b){
- const R=rdj(),T=C.t[b.st],n=b.items.length,rp=isRep(b);
+ const R0=rdj(),ch=b.st=='yoga'||b.st=='sculpt',R=ch?{dw:0,dr:0}:R0,T=C.t[b.st],n=b.items.length,rp=isRep(b);
  let w=Math.max(15,T.w+R.dw),r=Math.max(5,T.r+R.dr+((rp||b.st=='str')?GOALS[goalOf(b.st)].rest:0)),rounds=Math.max(1,Math.round(b.mins*60/(n*((rp?40:w)+r))));
  if(isCfB(b)){w=60;r=0;rounds=Math.max(1,Math.round(b.mins/n))}
  return {w,r,rounds};
@@ -236,7 +285,7 @@ function reps(id,st){
 }
 function rdsOf(b){const est=b.items.reduce((a,id)=>a+(repsN(id,'cf')||10)*3+5,0);return Math.max(2,Math.round(b.mins*60/est))}
 function gen(opts){
- const R=rdj(),st=ORD.filter(x=>S.styles.includes(x)),base=slots(S.focus,R.e),used=[],ns=st.filter(x=>x!='circ'&&x!='cf'),k=Math.max(ns.length,1);
+ const R=rdj(),st=ORD.filter(x=>S.styles.includes(x)),base=slots(S.focus,R.e),used=[],ns=st.filter(x=>!['circ','cf','yoga','sculpt'].includes(x)),k=Math.max(ns.length,1);
  S.bf=S.focus;S.ov={};S.rec=opts&&opts.rec||null;S.cm=(opts&&opts.circ&&opts.circ.mode)||C.circ.mode;
  const pick=s=>{
   let p=LIB.filter(e=>e[2]==s&&e[5]<=R.lv&&ok(e)&&!used.includes(e[0]));
@@ -259,6 +308,12 @@ function gen(opts){
     if(cc.cardio)ids.push(fin(pick('cond'),[]));
     S.blocks.push({st:'circ',fmt:null,items:ids,mins:0});
    }
+  }else if(x=='yoga'){
+   const yf={upper:['dolph','plk','eag','pup'],lower:['chair','pig','brg','gdd'],whole:['sun','w1','boat']}[S.focus]||[];
+   S.blocks.push({st:'yoga',fmt:null,items:['mtn','cc'].concat(yf.slice(0,3),['fold','cob','dog','lunge','w2','cp','twist','sav']),mins:0});
+  }else if(x=='sculpt'){
+   const sc={upper:['scU','scU','scC','scU','scC','scU'],lower:['scL','scL','scC','scL','scL','scC'],whole:['scL','scU','scC','scL','scU','scC']}[S.focus];
+   S.blocks.push({st:'sculpt',fmt:null,items:sc.map(s0=>fin(pick(s0),[])),mins:0});
   }else if(x=='cf'){
    if(opts&&opts.cfpair!==undefined?opts.cfpair:C.cf.pair){
     const sa=base.filter(s=>s!='core').slice(0,4);
@@ -280,10 +335,10 @@ function chg(){if(S.blocks.length)S.dirty=true;render()}
 function tgStyle(k){const i=S.styles.indexOf(k);if(i>=0){if(S.styles.length>1)S.styles.splice(i,1)}else S.styles.push(k);chg()}
 function tgEq(c){const i=C.eq.indexOf(c);if(i>=0)C.eq.splice(i,1);else C.eq.push(c);saveC();chg()}
 function setFocus(f){S.focus=f;chg()}
-function rate(k,v){S.ready[k]=v;render()}
-function clearReady(){S.ready={};render()}
-function checkin(){S.rec=null;S.blocks=[];S.swap=null;S.dirty=false;render()}
-function tab(t){if(t=='home'){S.adj=null;S.adjD=false}S.tab=t;S.conf=null;render()}
+function rate(k,v){S.ready[k]=v;S.asked=false;render()}
+function clearReady(){S.ready={};S.asked=false;render()}
+function checkin(){S.asked=false;S.rec=null;S.blocks=[];S.swap=null;S.dirty=false;render()}
+function tab(t){if(t=='home'){S.adj=null;S.adjD=false;S.asked=false;S.ask=null}S.tab=t;S.conf=null;render()}
 function swap(b,i){S.swap=S.swap&&S.swap.b==b&&S.swap.i==i?null:{b,i};render()}
 function pickAlt(b,i,id){delete S.ov[S.blocks[b].items[i]];S.blocks[b].items[i]=id;S.swap=null;render()}
 function adj(k,d,st){
@@ -399,10 +454,13 @@ const PRE=[
  {id:'burn',name:'Strength + Burn',lvl:2,goal:'strength',styles:['str','met'],desc:'Heavy work, then a fast metcon finisher.'},
  {id:'grind',name:'The Grinder',lvl:2,goal:'size',styles:['cf'],opts:{cffmt:'time',cfpair:true},desc:'Strength pairs, then a for-time conditioning piece.'},
  {id:'sweat',name:'Sweat Session',lvl:2,goal:'endurance',styles:['met','hiit'],desc:'Metcon, then HIIT intervals. Pure conditioning.'},
+ {id:'yoga',name:'Yoga Flow',lvl:0,goal:'endurance',styles:['yoga'],desc:'A slow flowing session to loosen up and recover.'},
+ {id:'sculpt',name:'Sculpt',lvl:0,goal:'endurance',styles:['sculpt'],desc:'Low-impact, controlled toning. Gentle on joints and energy.'},
  {id:'amrap',name:'AMRAP Challenge',lvl:2,goal:'endurance',styles:['cf'],opts:{cffmt:'amrap',cfpair:false},desc:'One big AMRAP block. How many rounds can you get?'}
 ];
-function recommend(){
+function recommend(skipAsk){
  if(rs()===null)return;
+ if(!skipAsk&&gateCheck('rec'))return;
  const R=rdj(),I=loadInfo(),ls=lstat(I);
  C.goal=C.goal||'size';saveC();const goal=C.goal;
  const rt=R.s<2.6?0:R.s<3.8?1:2,p=rt+(ls.s=='high'?-1:ls.s=='low'?1:0),target=p<=0?0:p==1?1:2;
@@ -434,11 +492,35 @@ function loadBanner(){
   ?`<div class="card sug"><b>Heavy week so far</b><div class="why">Your load this week is high${pct}. A lighter session today can help you recover.</div><div class="row"><button class="btn" onclick="setAdj('light')">Make it lighter</button><button class="btn sec" onclick="dismissAdj()">Not now</button></div></div>`
   :`<div class="card sug"><b>Light week so far</b><div class="why">Your load this week is low${pct}. You have room to push a bit more today.</div><div class="row"><button class="btn" onclick="setAdj('push')">Push a bit more</button><button class="btn sec" onclick="dismissAdj()">Not now</button></div></div>`;
 }
+function flagText(){const f=[],r=S.ready;if(r.sleep<=2)f.push('poor sleep');if(r.mood<=2)f.push('high stress');if(r.energy<=2)f.push('low energy');if(r.sore<=2)f.push('sore muscles');return f}
+function gateCheck(where){
+ const sc=rs();if(sc===null||S.asked)return false;
+ if(flagText().length||sc<2.6){S.ask=where;render();return true}
+ return false;
+}
+function buildGo(){if(!gateCheck('build'))gen()}
+function askUI(){
+ const f=flagText(),sc=rs(),t=f.length?f.join(' and '):'low readiness';
+ return `<div class="card sug"><b>Take it easier today?</b><div class="why">You reported ${t}${f.length?'':` (${sc.toFixed(1)}/5)`}. Your readiness score is ${sc.toFixed(1)}/5. A more chilled session might suit you better today. Or keep your workout, and I will still adjust it to how you feel.</div><div class="row" style="flex-wrap:wrap"><button class="btn" onclick="chill('yoga')">Yoga flow</button><button class="btn" onclick="chill('sculpt')">Sculpt</button></div><button class="btn sec" style="margin-top:8px" onclick="chill('keep')">Keep my workout</button><button class="btn sec" style="margin-top:8px" onclick="S.ask=null;render()">Change my answers</button></div>`;
+}
+function chill(t){
+ const where=S.ask;S.ask=null;S.asked=true;
+ if(t=='keep'){if(where=='rec')recommend(true);else gen();return}
+ if(where=='rec'){chillPreset(t);return}
+ S.styles=[t];S.adj=null;gen();
+}
+function chillPreset(t){
+ const I=loadInfo(),order=['upper','lower','whole'],last=I.last?I.last.f:null,R=rdj(),f=flagText();
+ S.focus=last?order[(order.indexOf(last)+1)%3]:'whole';S.styles=[t];S.adj=null;
+ const why=[`Readiness ${R.s.toFixed(1)}/5.`,f.length?`You reported ${f.join(' and ')}, so you chose a chilled session.`:'You chose a chilled session today.'];
+ const opts={};opts.rec={name:STY[t].name,tier:'Chilled session',goal:'endurance',why};opts.rec.opts=opts;gen(opts);
+}
 function recUI(){
  const I=loadInfo(),sum=`This week: ${I.n} session${I.n==1?'':'s'} with an RPE logged, load ${Math.round(I.cur)} (RPE \u00d7 minutes)`+(I.base?`. Your usual is about ${Math.round(I.base)} per week.`:'.');
  if(S.rec&&S.blocks.length)return `<div class="card"><div class="hd"><b>${S.rec.name}</b><span>${S.rec.tier}</span></div>${S.rec.why.map(w=>`<div class="why">${w}</div>`).join('')}</div>`+wcard(true)+'<button class="btn sec" style="margin-top:8px" onclick="tab(\'build\')">Adjust in Build Workout</button>';
+ if(S.ask=='rec')return askUI();
  if(S.recOpts){const o=S.recOpts;return `<div class="card"><b>Today\u2019s picture</b>${o.why.map(w=>`<div class="why">${w}</div>`).join('')}</div>`+o.list.map((x,i)=>`<div class="card"><div class="hd"><b>${x.p.name}</b><span>${x.tag}</span></div><div class="why">${x.p.desc}</div><div class="note" style="margin:4px 0 10px">${x.p.styles.map(t=>STY[t].name).join(' + ')} \u00b7 ${GOALS[x.p.goal].name} goal</div><button class="btn ${i?'sec':''}" onclick="pickPreset(${i})">${i==0?'Start with this program':'Choose this program'}</button></div>`).join('')+'<button class="btn sec" onclick="S.recOpts=null;render()">Redo check-in</button>'}
- return `<div class="card"><b>Today\u2019s check-in</b><div style="color:var(--mute);font-size:14px;margin-top:4px">Your readiness, this week\u2019s load and your goal decide which programs to suggest.</div>`+RQ.map(q=>`<div class="q"><p>${q[1]}</p><div class="sc">${[1,2,3,4,5].map(v=>`<button class="${S.ready[q[0]]==v?'on':''}" onclick="rate('${q[0]}',${v})">${v}</button>`).join('')}</div><div class="lab"><span>${q[2]}</span><span>${q[3]}</span></div></div>`).join('')+`<p class="lbl" style="margin-top:14px">Goal</p><div class="chips two">${Object.keys(GOALS).map(k=>chip((C.goal||'size')==k,`setGoal('${k}')`,GOALS[k].name,GOALS[k].sub)).join('')}</div><div class="note">${sum}</div><button class="btn" ${rs()===null?'disabled':''} onclick="recommend()">Show my programs</button></div>`;
+ return `<div class="card"><b>Today\u2019s check-in</b><div style="color:var(--mute);font-size:14px;margin-top:4px">Your readiness (sleep and stress count most), this week\u2019s load and your goal decide which programs to suggest.</div>`+RQ.map(q=>`<div class="q"><p>${q[1]}</p><div class="sc">${[1,2,3,4,5].map(v=>`<button class="${S.ready[q[0]]==v?'on':''}" onclick="rate('${q[0]}',${v})">${v}</button>`).join('')}</div><div class="lab"><span>${q[2]}</span><span>${q[3]}</span></div></div>`).join('')+`<p class="lbl" style="margin-top:14px">Goal</p><div class="chips two">${Object.keys(GOALS).map(k=>chip((C.goal||'size')==k,`setGoal('${k}')`,GOALS[k].name,GOALS[k].sub)).join('')}</div><div class="note">${sum}</div><button class="btn" ${rs()===null?'disabled':''} onclick="recommend()">Show my programs</button></div>`;
 }
 function nameCard(){return `<div class="card"><b>Your name</b><div class="ldr" style="margin-top:8px"><input class="ld wide" value="${esc(C.name)}" maxlength="30" onchange="setName(this.value)"></div></div>`}
 function setUI(){
@@ -454,7 +536,7 @@ function wcard(rec){let h='';
    h+=`<div class="card"><div class="hd"><b>${TPL[S.bf].name}</b><span>\u2248 ${tot} min</span></div>`+(S.dirty?'<div class="tag">Your selections changed. <button class="sm" onclick="gen()">Rebuild</button></div>':'')+(C.eq.includes('o')&&C.other?`<div class="tag">Other equipment: ${C.other.replace(/</g,'&lt;')}</div>`:'')+(C.wc?'<div class="wc"><b>Warm-up \u00b7 2.5 min</b><br>'+WU[S.bf].map(e=>e[0]).join(' \u00b7 ')+'</div>':'')+(R.tag?`<div class="tag">${R.s!==null?R.s.toFixed(1)+'/5 \u00b7 ':''}${R.tag}</div>`:'');
    S.blocks.forEach((b,bi)=>{
     h+=`<div class="blk"><div class="hd"><b>${multi?'Block '+(bi+1)+' \u00b7 ':''}${bn(bi)}</b><span>${btot(b)} min</span></div><div style="color:var(--mute);font-size:14px">${fdesc(b)}</div>`;
-    h+=b.items.map((id,i)=>{const e=L[id],rp=reps(id,b.st),open=S.swap&&S.swap.b==bi&&S.swap.i==i;let s=`<div class="ex"><div class="n">${i+1}</div><div class="t"><div>${e[1]}${HOLD[id]&&rp?' \u00b7 '+rp:''}</div><small>${e[4]}</small>${HOLD[id]?'':`<div class="rpr"><span>Reps</span><input class="rp" inputmode="numeric" placeholder="auto" value="${repsN(id,b.st)||''}" onchange="setRep('${id}',this.value)"><span>${L[id][2]=='lunge'?'per side':''}</span></div>`}${C.vol.when=='before'?loadUI(id):''}`;
+    h+=b.items.map((id,i)=>{const e=L[id],rp=reps(id,b.st),open=S.swap&&S.swap.b==bi&&S.swap.i==i;let s=`<div class="ex"><div class="n">${i+1}</div><div class="t"><div>${e[1]}${HOLD[id]&&rp?' \u00b7 '+rp:''}</div><small>${e[4]}</small>${HOLD[id]?'':`<div class="rpr"><span>Reps</span><input class="rp" inputmode="numeric" placeholder="auto" value="${repsN(id,b.st)||''}" onchange="setRep('${id}',this.value)"><span>${L[id][2]=='lunge'?'per side':''}</span></div>`}${C.vol.when=='before'&&L[id][2]!='yoga'?loadUI(id):''}`;
      if(open){s+='<div class="alts">'+LIB.filter(x=>x[2]==e[2]&&ok(x)&&!items().includes(x[0])).map(x=>`<button onclick="pickAlt(${bi},${i},'${x[0]}')">${x[1]}<small>${x[4]}</small></button>`).join('')+'</div>'}
      return s+`</div><button class="sm" onclick="swap(${bi},${i})">${open?'Close':'Swap'}</button></div>`}).join('')+'</div>';
    });
@@ -477,8 +559,9 @@ function render(){
  h+='<p class="lbl">Equipment <small>select all that apply</small></p><div class="chips two eq">'+EQL.map(e=>chip(C.eq.includes(e[0]),`tgEq('${e[0]}')`,e[1],'')).join('')+'</div>'+(C.eq.includes('o')?`<input id="oth" class="oth" value="${(C.other||'').replace(/"/g,'&quot;')}" placeholder="Other equipment, e.g. sandbag, TRX" oninput="C.other=this.value;saveC()">`:'')+((C.eq.includes('o')||!C.eq.includes('w'))?`<div class="note">${C.eq.includes('o')?'Other equipment is saved as a note and doesn\u2019t change the exercises. Swap in your own moves if you like. ':''}${C.eq.includes('w')?'':'Bodyweight moves are only used when nothing else fits.'}</div>`:'');
  if(!S.focus){h+='<div class="empty">Pick a focus to begin.</div>'}
  else{
-  if(!S.blocks.length){
-   h+=`<div class="card"><div class="hd"><b>Readiness check-in</b><span>${TPL[S.focus].name}</span></div><div style="color:var(--mute);font-size:14px">Rate each from 1 to 5. Answer all four and the workout adapts to how you feel, including how many exercises you get.</div>`+RQ.map(q=>`<div class="q"><p>${q[1]}</p><div class="sc">${[1,2,3,4,5].map(v=>`<button class="${S.ready[q[0]]==v?'on':''}" onclick="rate('${q[0]}',${v})">${v}</button>`).join('')}</div><div class="lab"><span>${q[2]}</span><span>${q[3]}</span></div></div>`).join('')+'<button class="btn" onclick="gen()">Build my workout</button><button class="btn sec" style="margin-top:8px" onclick="clearReady()">Clear answers</button></div>';
+  if(!S.blocks.length&&S.ask=='build'){h+=askUI()}
+  else if(!S.blocks.length){
+   h+=`<div class="card"><div class="hd"><b>Readiness check-in</b><span>${TPL[S.focus].name}</span></div><div style="color:var(--mute);font-size:14px">Rate each from 1 to 5. Sleep and stress count the most. Answer all four and the workout adapts to how you feel, including how many exercises you get.</div>`+RQ.map(q=>`<div class="q"><p>${q[1]}</p><div class="sc">${[1,2,3,4,5].map(v=>`<button class="${S.ready[q[0]]==v?'on':''}" onclick="rate('${q[0]}',${v})">${v}</button>`).join('')}</div><div class="lab"><span>${q[2]}</span><span>${q[3]}</span></div></div>`).join('')+'<button class="btn" onclick="buildGo()">Build my workout</button><button class="btn sec" style="margin-top:8px" onclick="clearReady()">Clear answers</button></div>';
   }else{h+=wcard()}
   const sel=ORD.filter(x=>S.styles.includes(x)),multi=sel.length>1;
   const rows=[['mins','Total time',C.mins+' min',5]].concat(sel.includes('cf')&&C.cf.pair?[['r','Strength-part rest',C.t.cf.r+'s',5,'cf']]:[],...sel.filter(x=>x!='cf').map(x=>[['w',(multi?STY[x].name+' ':'')+'Work interval',C.t[x].w+'s',5,x],['r',(multi?STY[x].name+' ':'')+'Rest interval',C.t[x].r+'s',5,x]]));
@@ -494,7 +577,7 @@ function manual(){
 function selRpe(v){S.pend.rpe=v;drawRpe()}
 function cancelRpe(){S.pend=null;document.getElementById('runbox').innerHTML=''}
 function drawRpe(){
- const p=S.pend,u=perf(p.R).unk,ids=[...new Set(items())];let x='';
+ const p=S.pend,u=perf(p.R).unk,ids=[...new Set(items())].filter(id=>L[id][2]!='yoga');let x='';
  if(!p.run){
   if(S.blocks.some(b=>isCfB(b)&&b.fmt=='amrap'))x+=`<div class="sec"><b>AMRAP rounds completed</b><div class="lr"><span>Rounds</span><input class="ld" inputmode="numeric" value="${p.R.ar||''}" placeholder="0" onchange="S.pend.R.ar=Number(this.value)||0"></div></div>`;
   if(S.blocks.some(b=>isCfB(b)&&b.fmt=='time'))x+=`<div class="sec"><b>For time</b><div class="lr"><span>Finish time (minutes)</span><input class="ld" inputmode="decimal" value="${p.R.ft?Math.round(p.R.ft/6)/10:''}" placeholder="min" onchange="S.pend.R.ft=Math.round((Number(this.value)||0)*60)||null"></div></div>`;
@@ -570,7 +653,7 @@ function drawRun(){
   if(ph.k=='amrap'){w=1;lab='AMRAP \u00b7 '+R.ar+' rounds done';ex=list(bk)+'<button class="btn" onclick="S.run.ar++;drawRun()">Round done (+1)</button>'}
   else if(ph.k=='ftime'){w=1;const rd=rdsOf(bk);lab='For time \u00b7 '+R.fr+' of '+rd+' rounds';c='Time cap '+mmss(ph.cap)+'. Complete '+rd+' rounds as fast as you can.';ex=list(bk)+'<div class="row"><button class="btn sec" onclick="S.run.fr++;drawRun()">Round done (+1)</button><button class="btn" onclick="ftFinish()">Finish</button></div>'}
   else if(ph.k=='rep'){w=1;const id=bk.items[ph.i],e=L[id],rp=reps(id,bk.st);lab=bn(ph.b)+' \u00b7 Round '+(ph.r+1)+' of '+ph.rt;h=e[1];c=(rp?rp+'. ':'')+e[4];ex=(dur?loadUI(id):'')+'<button class="btn" style="margin-top:10px" onclick="doneRep()">Done</button>'}
-  else if(ph.k=='work'){w=1;const id=bk.items[ph.i],e=L[id],rp=reps(id,bk.st);lab=(isCfB(bk)?'EMOM':bn(ph.b))+' \u00b7 Round '+(ph.r+1)+' of '+ph.rt;h=e[1];c=(rp?rp+'. ':'')+e[4]+(isCfB(bk)?' Rest until the minute ends.':'');ex=dur?loadUI(id):''}
+  else if(ph.k=='work'){w=1;const id=bk.items[ph.i],e=L[id],rp=reps(id,bk.st);lab=(isCfB(bk)?'EMOM':bn(ph.b))+' \u00b7 Round '+(ph.r+1)+' of '+ph.rt;h=e[1];c=(rp?rp+'. ':'')+e[4]+(isCfB(bk)?' Rest until the minute ends.':'');ex=dur&&L[id][2]!='yoga'?loadUI(id):''}
   else{const nx=L[bk.items[(ph.i+1)%n]],rnd=ph.i==n-1?ph.r+2:ph.r+1;lab=ph.i<0?(ph.b>0?'Next block \u00b7 '+bn(ph.b):'Get ready'):'Rest \u00b7 Round '+Math.min(rnd,ph.rt)+' of '+ph.rt;h='Next: '+nx[1];c=nx[4]}
  }
  bx.innerHTML=`<div class="run ${w?'w':''}"><div class="k">${lab}</div><div class="big" id="tm">${tmFmt(ph,R.t)}</div><div class="bar"><i id="bf" style="width:${ph.k=='ftime'?Math.min(100,R.t/ph.cap*100):ph.d?(1-R.t/ph.d)*100:0}%"></i></div><h2>${h}</h2><div class="cue">${c}</div>${ex}<div class="nx">${R.p+1} of ${R.P.length} intervals</div><div class="row"><button class="btn sec" onclick="pause()">${R.paused?'Resume':'Pause'}</button><button class="btn sec" onclick="skip()">Skip</button><button class="btn sec" onclick="stop()">Stop</button></div></div>`;
